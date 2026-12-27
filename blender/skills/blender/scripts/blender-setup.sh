@@ -321,9 +321,9 @@ step_start() {
     [ -n "$ver" ] || die "Blender is not installed. Run the 'blender' step first."
     # ensure addon exists (best effort check)
     if [ "$RUNTIME" = chroot ]; then
-        [ -f "$(addon_target_dir "$UH" "$ver")/blender_mcp.py" ] || die "The Blender MCP add-on is not installed. Run the 'addon' step first."
+        addon_file_for_home "$UH" "$ver" >/dev/null 2>&1 || die "The Blender MCP add-on is not installed. Run the 'addon' step first."
     else
-        inside "[ -f \"\$HOME/.config/blender/$ver/scripts/addons/blender_mcp.py\" ]" || die "The Blender MCP add-on is not installed. Run the 'addon' step first."
+        addon_file_for_home "$ROOTFS/root" "$ver" >/dev/null 2>&1 || die "The Blender MCP add-on is not installed. Run the 'addon' step first."
     fi
 
     local script_path
@@ -409,13 +409,21 @@ status_blender() {
     fi
 }
 
+addon_file_for_home() {
+    local home="$1" ver="$2"
+    local base="$home/.config/blender/$ver"
+    if [ -f "$base/scripts/addons/blender_mcp.py" ]; then echo "$base/scripts/addons/blender_mcp.py"; return 0; fi
+    if [ -f "$base/extensions/user_default/blender_mcp.py" ]; then echo "$base/extensions/user_default/blender_mcp.py"; return 0; fi
+    return 1
+}
+
 status_addon() {
     local ver="$1"
     [ -n "$ver" ] || { echo no; return; }
     if [ "$RUNTIME" = chroot ]; then
-        [ -f "$(addon_target_dir "$UH" "$ver")/blender_mcp.py" ] && echo yes || echo no
+        addon_file_for_home "$UH" "$ver" >/dev/null 2>&1 && echo yes || echo no
     else
-        [ -f "$ROOTFS/root/.config/blender/$ver/scripts/addons/blender_mcp.py" ] && echo yes || echo no
+        addon_file_for_home "$ROOTFS/root" "$ver" >/dev/null 2>&1 && echo yes || echo no
     fi
 }
 
