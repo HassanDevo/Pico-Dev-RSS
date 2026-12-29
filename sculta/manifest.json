@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "sculta-3d-modeling",
+  "name": "Sculta · 3D Modeling",
+  "version": "1.0.0",
+  "description": "Headless 3D modeling for agents with Sculta: native sculta and sculta-mcp binaries (Pipe DSL, watertight checks, preview renders, .glb/.obj export).",
+  "icon": "icon.svg"
+}

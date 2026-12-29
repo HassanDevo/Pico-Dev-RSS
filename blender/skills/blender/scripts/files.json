@@ -1,7 +1,0 @@
-{
-  "version": "1.0.1",
-  "files": [
-    "blender-setup.sh",
-    "blender-chroot"
-  ]
-}

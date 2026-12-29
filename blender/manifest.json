@@ -1,8 +1,0 @@
-{
-  "manifest_version": 3,
-  "id": "blender-3d-modeling",
-  "name": "Blender 3D Modeling",
-  "version": "1.0.1",
-  "description": "Skill and setup scripts for Blender 3D modeling on Pico Dev: Blender 4.0 + Xvfb, uv/uvx, and the mcp-for-blender add-on in Ubuntu (proot container or chroot).",
-  "icon": "icon.svg"
-}
