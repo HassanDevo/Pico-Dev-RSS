@@ -446,6 +446,27 @@ run_part() {
   esac
 }
 
+print_status() {
+  # machine-readable for Pico Dev manager
+  has(){ command -v "$1" >/dev/null 2>&1 && echo yes || echo no; }
+  echo "rg=$(has rg)"
+  echo "sg=$(has sg)"
+  echo "code2prompt=$(has code2prompt)"
+  echo "tree_sitter=$(has tree-sitter)"
+  echo "span=$(has span)"
+  if command -v llm-wiki-cli >/dev/null 2>&1 || command -v llm-wiki >/dev/null 2>&1; then echo "llm_wiki=yes"; else echo "llm_wiki=no"; fi
+  echo "rg_version=$(version_of rg 2>/dev/null | head -n1)"
+  echo "sg_version=$(version_of sg 2>/dev/null | head -n1)"
+  echo "code2prompt_version=$(version_of code2prompt 2>/dev/null | head -n1)"
+  echo "tree_sitter_version=$(version_of tree-sitter 2>/dev/null | head -n1)"
+  echo "span_version=$(version_of span 2>/dev/null | head -n1)"
+  if command -v llm-wiki-cli >/dev/null 2>&1; then echo "llm_wiki_version=$(version_of llm-wiki-cli 2>/dev/null | head -n1)"; elif command -v llm-wiki >/dev/null 2>&1; then echo "llm_wiki_version=$(version_of llm-wiki 2>/dev/null | head -n1)"; else echo "llm_wiki_version="; fi
+}
+
+if [ "${1:-}" = "status" ]; then
+  print_status
+  exit 0
+fi
 if [ "$DO_CHECK" = 1 ]; then
   do_check
   exit 0
