@@ -20,6 +20,15 @@
       "zip": "Plugins/android-dev.zip"
     },
     {
+      "path": "agent-toolkit",
+      "id": "agent-toolkit",
+      "name": "Agent Toolkit · Code & Memory",
+      "version": "1.0.0",
+      "description": "Skill for using Agent Toolkit CLI tools (rg, ast-grep, code2prompt, tree-sitter, span, llm-wiki-cli) for faster agent coding and project memory.",
+      "icon": "icon.svg",
+      "zip": "Plugins/agent-toolkit.zip"
+    },
+    {
       "path": "browser_skill",
       "id": "browser_skill",
       "name": "Browser Automation",
