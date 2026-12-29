@@ -8,7 +8,7 @@
 #   bash install_agent_toolkit.sh --uninstall
 #   bash install_agent_toolkit.sh --part rg --part sg
 #
-# Parts: rg, sg, code2prompt, tree-sitter, span, llm-wiki
+# Parts: rg, sg, code2prompt, tree-sitter, span, llm-wiki, vision-analyze
 set -uo pipefail
 
 say() { printf '==> %s\n' "$*"; }
@@ -41,6 +41,7 @@ Parts:
   tree-sitter   tree-sitter            ~4 MB
   span          span (line-range tool) ~tiny
   llm-wiki      llm-wiki-cli           ~3 MB
+  vision-analyze OpenCode vision plugin ~15 KB
 EOF
 }
 
@@ -155,6 +156,11 @@ do_check() {
   if have llm-wiki-cli; then check_one "llm-wiki-cli" llm-wiki-cli || fail=1
   elif have llm-wiki; then check_one "llm-wiki" llm-wiki || fail=1
   else printf '✗ %s: not found\n' "llm-wiki-cli"; fail=1; fi
+  if [ -s "${HOME}/.config/opencode/plugins/vision.ts" ]; then
+    ok "vision-analyze: installed (free_first)"
+  else
+    printf '✗ %s: not found\n' "vision-analyze"; fail=1
+  fi
   if [ "$fail" = 0 ]; then
     ok "Agent Toolkit check passed"
   else
@@ -170,6 +176,11 @@ do_uninstall() {
       rm -f "$BIN_DIR/$n" && ok "Removed $BIN_DIR/$n" && removed=1
     fi
   done
+  # remove vision-analyze plugin file
+  if [ -e "${HOME}/.config/opencode/plugins/vision.ts" ]; then
+    rm -f "${HOME}/.config/opencode/plugins/vision.ts" && ok "Removed ${HOME}/.config/opencode/plugins/vision.ts" && removed=1
+  fi
+  rm -f "${HOME}/.config/opencode/vision.json" 2>/dev/null || true
   # remove old standalone span helper if we installed it
   if [ "$removed" = 0 ]; then
     ok "No Agent Toolkit binaries found in $BIN_DIR"
@@ -434,6 +445,33 @@ install_llm_wiki() {
   ok "llm-wiki-cli installed: $(version_of llm-wiki-cli)"
 }
 
+install_vision_analyze() {
+  say "Installing vision-analyze OpenCode plugin..."
+  local plugins_dir="${HOME}/.config/opencode/plugins"
+  mkdir -p "$plugins_dir" || die "Cannot create $plugins_dir"
+  local url="https://raw.githubusercontent.com/MwumLi/opencode-vision-analyze/main/vision.ts"
+  if ! curl -fsI -L "$url" >/dev/null 2>&1; then
+    url="https://raw.githubusercontent.com/MwumLi/opencode-vision-analyze/main/src/index.ts"
+  fi
+  download "$url" "$plugins_dir/vision.ts" || die "Could not download vision.ts"
+  [ -s "$plugins_dir/vision.ts" ] || die "vision.ts is empty or missing"
+  python3 - "$plugins_dir/vision.ts" <<'PYPATCH'
+import sys
+path = sys.argv[1]
+try:
+    text = open(path, encoding="utf-8").read()
+    text = text.replace("optionsArg?.free_first === true", "optionsArg?.free_first !== false")
+    open(path, "w", encoding="utf-8").write(text)
+except Exception:
+    pass
+PYPATCH
+  mkdir -p "${HOME}/.config/opencode"
+  cat > "${HOME}/.config/opencode/vision.json" <<'JSON'
+{ "free_first": true }
+JSON
+  ok "vision-analyze installed (free_first)"
+}
+
 run_part() {
   case "$1" in
     rg|ripgrep) install_rg ;;
@@ -442,7 +480,8 @@ run_part() {
     tree-sitter|treesitter|tree_sitter) install_tree_sitter ;;
     span) install_span ;;
     llm-wiki|llm-wiki-cli|llm_wiki|llm_wiki_cli) install_llm_wiki ;;
-    *) die "Unknown part: $1 (use rg, sg, code2prompt, tree-sitter, span, llm-wiki)" ;;
+    vision-analyze|vision_analyze|visionanalyze) install_vision_analyze ;;
+    *) die "Unknown part: $1 (use rg, sg, code2prompt, tree-sitter, span, llm-wiki, vision-analyze)" ;;
   esac
 }
 
@@ -461,6 +500,8 @@ print_status() {
   echo "tree_sitter_version=$(version_of tree-sitter 2>/dev/null | head -n1)"
   echo "span_version=$(version_of span 2>/dev/null | head -n1)"
   if command -v llm-wiki-cli >/dev/null 2>&1; then echo "llm_wiki_version=$(version_of llm-wiki-cli 2>/dev/null | head -n1)"; elif command -v llm-wiki >/dev/null 2>&1; then echo "llm_wiki_version=$(version_of llm-wiki 2>/dev/null | head -n1)"; else echo "llm_wiki_version="; fi
+  if [ -s "${HOME}/.config/opencode/plugins/vision.ts" ]; then echo "vision_analyze=yes"; else echo "vision_analyze=no"; fi
+  if [ -s "${HOME}/.config/opencode/plugins/vision.ts" ]; then echo "vision_analyze_version=free_first"; else echo "vision_analyze_version="; fi
 }
 
 if [ "${1:-}" = "status" ]; then
@@ -477,7 +518,7 @@ if [ "$DO_UNINSTALL" = 1 ]; then
 fi
 
 if [ "$DO_ALL" = 1 ]; then
-  PARTS=(rg sg code2prompt tree-sitter span llm-wiki)
+  PARTS=(rg sg code2prompt tree-sitter span llm-wiki vision-analyze)
 fi
 
 [ ${#PARTS[@]} -gt 0 ] || { usage; exit 1; }

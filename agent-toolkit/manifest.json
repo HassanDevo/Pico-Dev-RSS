@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "id": "agent-toolkit",
-  "name": "Agent Toolkit · Code & Memory",
+  "name": "Agent Toolkit \u00b7 Code & Memory",
   "version": "1.0.0",
-  "description": "Ultra-lightweight Rust CLI tools (rg, ast-grep, code2prompt, tree-sitter, span, llm-wiki-cli) for faster agent coding, lower token use, and persistent project memory.",
+  "description": "Ultra-lightweight Rust CLI tools (rg, ast-grep, code2prompt, tree-sitter, span, llm-wiki-cli) plus the vision-analyze OpenCode plugin for faster agent coding, lower token use, persistent project memory, and image inspection in Pico Dev's Ubuntu environment.",
   "icon": "icon.svg"
 }

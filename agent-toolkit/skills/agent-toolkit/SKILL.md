@@ -1,6 +1,6 @@
 ---
 name: agent-toolkit
-description: Use lightweight coding-agent CLI tools (ripgrep, ast-grep, code2prompt, tree-sitter, span, llm-wiki-cli) to search code faster, refactor safely, compress repos for context, and keep persistent project memory in Pico Dev's Ubuntu environment.
+description: Use lightweight coding-agent CLI tools (ripgrep, ast-grep, code2prompt, tree-sitter, span, llm-wiki-cli) and the vision-analyze OpenCode plugin to search code faster, refactor safely, compress repos for context, keep persistent project memory, and inspect images/screenshots in Pico Dev's Ubuntu environment.
 ---
 
 # Agent Toolkit · Code & Memory
@@ -18,7 +18,7 @@ bash /opt/picodev/share/picodev-agent-toolkit/install_agent_toolkit.sh --all
 bash /opt/picodev/share/picodev-agent-toolkit/install_agent_toolkit.sh --check
 ```
 
-Parts: `rg`, `sg`, `code2prompt`, `tree-sitter`, `span`, `llm-wiki`.
+Parts: `rg`, `sg`, `code2prompt`, `tree-sitter`, `span`, `llm-wiki`, `vision-analyze`.
 
 ## When to use each tool
 
@@ -87,6 +87,13 @@ llm-wiki-cli search "release"
 ```
 
 Store decisions and recurring workflows in the wiki so future agent sessions start with context.
+
+### `vision-analyze` — image/screenshot inspection for text-only models
+`vision-analyze` is an OpenCode plugin (not a CLI). With `free_first: true` it auto-selects a free vision model to inspect screenshots, UI mockups, and Sculta 3D renders, then returns a text description to text-only models.
+
+Installed to `~/.config/opencode/plugins/vision.ts` with `~/.config/opencode/vision.json` (`{"free_first": true}`).
+
+Use when an agent needs to "see" an image but only has text-only models available.
 
 ## Workflow
 
