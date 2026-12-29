@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "id": "context-mode",
+  "name": "Context Mode",
+  "version": "2.2.25",
+  "description": "Save up to 99% Context Tokens",
+  "icon": "icon.svg",
+  "author": {
+    "name": "Mert Koseoglu",
+    "url": "https://github.com/mksglu"
+  },
+  "homepage": "https://github.com/mksglu/context-mode",
+  "license": "Elastic-2.0"
+}

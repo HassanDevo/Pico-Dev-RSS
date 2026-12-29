@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "id": "pstack",
+  "name": "pstack",
+  "version": "0.15.51",
+  "description": "Clean Code, Debugging & Unslop",
+  "icon": "icon.svg",
+  "author": {
+    "name": "Lauren Tan",
+    "url": "https://github.com/backnotprop"
+  },
+  "homepage": "https://github.com/backnotprop/pstack",
+  "license": "MIT"
+}

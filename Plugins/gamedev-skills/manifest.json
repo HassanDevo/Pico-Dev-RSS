@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "id": "gamedev-skills",
+  "name": "GameDev Agent Skills",
+  "version": "3.1.0",
+  "description": "Godot, Unity, Unreal & 3D Workflows",
+  "icon": "icon.svg",
+  "author": {
+    "name": "Abhishek Barali",
+    "url": "https://github.com/gamedev-skills"
+  },
+  "homepage": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "license": "Apache-2.0"
+}

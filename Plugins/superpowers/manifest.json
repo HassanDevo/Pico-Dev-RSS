@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "id": "superpowers",
+  "name": "Superpowers",
+  "version": "7.1.0",
+  "description": "Coding Workflow, Planning & TDD",
+  "icon": "icon.svg",
+  "author": {
+    "name": "Jesse Vincent",
+    "url": "https://github.com/obra"
+  },
+  "homepage": "https://github.com/obra/superpowers",
+  "license": "MIT"
+}

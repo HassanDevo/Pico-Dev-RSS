@@ -195,6 +195,42 @@
       "icon": "icon.svg",
       "zip": "Plugins/clippolish-tap-tutorial.zip",
       "developer": "HassanDevo"
+    },
+    {
+      "path": "superpowers",
+      "id": "superpowers",
+      "name": "Superpowers",
+      "version": "7.1.0",
+      "description": "Coding Workflow, Planning & TDD",
+      "icon": "icon.svg",
+      "author": "Jesse Vincent"
+    },
+    {
+      "path": "gamedev-skills",
+      "id": "gamedev-skills",
+      "name": "GameDev Agent Skills",
+      "version": "3.1.0",
+      "description": "Godot, Unity, Unreal & 3D Workflows",
+      "icon": "icon.svg",
+      "author": "Abhishek Barali"
+    },
+    {
+      "path": "pstack",
+      "id": "pstack",
+      "name": "pstack",
+      "version": "0.15.51",
+      "description": "Clean Code, Debugging & Unslop",
+      "icon": "icon.svg",
+      "author": "Lauren Tan"
+    },
+    {
+      "path": "context-mode",
+      "id": "context-mode",
+      "name": "Context Mode",
+      "version": "2.2.25",
+      "description": "Save up to 99% Context Tokens",
+      "icon": "icon.svg",
+      "author": "Mert Koseoglu"
     }
   ]
 }
