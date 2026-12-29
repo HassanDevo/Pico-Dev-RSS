@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "agent-toolkit",
+  "name": "Agent Toolkit · Code & Memory",
+  "version": "1.0.0",
+  "description": "Ultra-lightweight Rust CLI tools (rg, ast-grep, code2prompt, tree-sitter, span, llm-wiki-cli) for faster agent coding, lower token use, and persistent project memory.",
+  "icon": "icon.svg"
+}
